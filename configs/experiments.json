@@ -1,0 +1,21 @@
+{
+  "defaults": {
+    "rank": 16, "alpha": 32, "target": "all-linear", "quantized": false,
+    "negatives": 0.0, "epochs": 1, "lr": 0.0002, "dropout": 0.05,
+    "fp16_init_scale": 32, "warmup": 0.03, "batch": 2, "accumulation": 8, "seed": 42,
+    "limit": null, "max_steps": null
+  },
+  "runs": {
+    "smoke": {"limit": 32, "warmup": 0.0, "max_steps": 2, "negatives": 0.2},
+    "A": {"target": "attention", "rank": 8, "alpha": 16},
+    "B": {"target": "attention"},
+    "C": {},
+    "D": {"quantized": true},
+    "E": {"negatives": 0.2},
+    "E10": {"negatives": 0.1},
+    "E30": {"negatives": 0.3},
+    "E_lr": {"negatives": 0.2, "lr": 0.0001},
+    "E_short": {"negatives": 0.2, "max_steps": 313},
+    "E_alpha": {"negatives": 0.2, "alpha": 16}
+  }
+}
